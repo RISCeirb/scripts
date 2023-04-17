@@ -3,7 +3,7 @@ File: uart_display.py
 Created Date: 2023-02-26 08:53:02 pm
 Author: Mathieu Escouteloup
 -----
-Last Modified: 2023-04-17 03:32:22 pm
+Last Modified: 2023-04-17 06:31:09 pm
 Modified By: Mathieu Escouteloup
 -----
 License: See LICENSE.md
@@ -41,6 +41,7 @@ if (serial_port.is_open):
   while True:
     if (serial_port.in_waiting != 0):
       v_read = serial_port.read(1)
+#      print(v_read)
       v_byte = bytes.decode(v_read, 'utf-8')
       v_str = v_str + v_byte
       if (v_byte == '\n'):
