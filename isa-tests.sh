@@ -23,11 +23,13 @@ TST_DIR=${SIM_DIR}/tst
 # ******************************
 #           RUN TESTS
 # ******************************
+VERILATOR_RANDOM="+verilator+seed+${RANDOM} +verilator+rand+reset+2"
+
 { while IFS= read -r line
 do
   test=`echo "$line" | awk '{print $1;}'`
   ninstret=`echo "$line" | awk '{print $2;}'`
   trigger=`echo "$line" | awk '{print $3;}'`
-  ${EXE_DIR}/${SIM_NAME} --test --boot ${HEX_DIR}/${test}.boot8.hex --vcd ${VCD_DIR}/${SIM_NAME}/${test}.vcd --trigger ${trigger} --ninst ${ninstret}
+  ${EXE_DIR}/${SIM_NAME} ${VERILATOR_RANDOM} --test --boot ${HEX_DIR}/${test}.boot8.hex --vcd ${VCD_DIR}/${SIM_NAME}/${test}.vcd --trigger ${trigger} --ninst ${ninstret}
 done < "${TST_DIR}/${SIM_NAME}.tst"
 } | tee ${LOG_DIR}/${SIM_NAME}.log
