@@ -3,7 +3,7 @@ File: uart_display.py
 Created Date: 2023-02-26 08:53:02 pm
 Author: Mathieu Escouteloup
 -----
-Last Modified: 2023-06-14 04:13:14 pm
+Last Modified: 2023-07-18 07:25:58 pm
 Modified By: Mathieu Escouteloup
 -----
 License: See LICENSE.md
