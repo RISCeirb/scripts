@@ -11,7 +11,7 @@ PRJ_DIR=$2
 # ******************************
 HW_DIR=${PRJ_DIR}/hw
 SIM_DIR=${PRJ_DIR}/sim
-HEX_DIR=${PRJ_DIR}/sw/isa-tests/hex
+HEX_DIR=${PRJ_DIR}/sw/sim-test/hex
 
 SRC_DIR=${SIM_DIR}/src
 VCD_DIR=${SIM_DIR}/vcd
