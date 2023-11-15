@@ -3,21 +3,17 @@
 # ******************************
 #           ARGUMENTS
 # ******************************
-SIM_NAME=$1
+HW_CFG=$1
 PRJ_DIR=$2
 
 # ******************************
 #           VARIABLES
 # ******************************
-HW_DIR=${PRJ_DIR}/hw
-SIM_DIR=${PRJ_DIR}/sim
+SIM_DIR=${PRJ_DIR}/sim/${HW_CFG}
 HEX_DIR=${PRJ_DIR}/sw/sim-test/hex
 
-SRC_DIR=${SIM_DIR}/src
 VCD_DIR=${SIM_DIR}/vcd
 LOG_DIR=${SIM_DIR}/log
-EXE_DIR=${SIM_DIR}/exe
-OBJ_DIR=${SIM_DIR}/obj
 TST_DIR=${SIM_DIR}/tst
 
 # ******************************
@@ -30,6 +26,6 @@ do
   test=`echo "$line" | awk '{print $1;}'`
   ninstret=`echo "$line" | awk '{print $2;}'`
   trigger=`echo "$line" | awk '{print $3;}'`
-  ${EXE_DIR}/${SIM_NAME} ${VERILATOR_RANDOM} --test ${test} --boot ${HEX_DIR}/${test}.boot8.hex --vcd ${VCD_DIR}/${SIM_NAME}/${test}.vcd --trigger ${trigger} --ninst ${ninstret}
-done < "${TST_DIR}/${SIM_NAME}.tst"
-} | tee ${LOG_DIR}/${SIM_NAME}.log
+  ${SIM_DIR}/${HW_CFG} ${VERILATOR_RANDOM} --test ${test} --boot ${HEX_DIR}/${test}.boot8.hex --vcd ${VCD_DIR}/${test}.vcd --trigger ${trigger} --ninst ${ninstret}
+done < "${SIM_DIR}/sim-test.tst"
+} | tee ${LOG_DIR}/sim-test.log
