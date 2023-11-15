@@ -28,8 +28,9 @@ USE_DISPLAY_REPORT = True
 USE_COMPARE_REPORT = True
 
 # Arguments
-for a in range(len(sys.argv) - 1):
-  config = sys.argv[1 + a].split(" ")  
+PRJ_DIR = sys.argv[1]
+for a in range(len(sys.argv) - 2):
+  config = sys.argv[2 + a].split(" ")  
   CONFIG[config[0]] = [int(config[1])]
 
 # First processing for each configuration
@@ -37,7 +38,7 @@ for c in CONFIG:
   HW_CFG = c
   FREQ_MHZ = CONFIG[c][0]
 
-  logfile = open("logs/" + HW_CFG + ".log", 'r')
+  logfile = open(PRJ_DIR + "/sim/" + HW_CFG + "/log/embench-iot.log", 'r')
   lines = logfile.readlines()
   
   TEST[c] = []

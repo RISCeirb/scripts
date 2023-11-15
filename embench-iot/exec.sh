@@ -41,6 +41,5 @@ EMBENCH_TEST=" 	aha-mont64 \
 rm -f ${LOG_DIR}/embench-iot_${HW_CFG}.log
 for test in ${EMBENCH_TEST}
 do
-   echo $test
-   ${SIM_DIR}/${HW_CFG} --test ${test} --hpc --boot ${HEX_DIR}/${test}.boot8.hex --irom ${HEX_DIR}/${test}.irom8.hex >> ${LOG_DIR}/embench-iot.log
+   ${SIM_DIR}/${HW_CFG} --test ${test} --hpc --boot ${HEX_DIR}/${test}.boot8.hex --irom ${HEX_DIR}/${test}.irom8.hex | tee -a ${LOG_DIR}/embench-iot.log
 done
