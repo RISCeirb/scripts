@@ -50,7 +50,7 @@ for c in CONFIG:
 
   # Read log files
   for l in lines:
-      if (l[0:11] == "TEST NAME: "):
+      if (l[0:11] == "EXEC NAME: "):
         test_name = l[11:]
         test_name = test_name.replace("\n", "")
       if (l[0:13] == "Real cycles: "):
@@ -148,67 +148,3 @@ if (USE_COMPARE_REPORT):
           print('{:^14s}'.format("X.XXX"), end=" ")
           #print("1.000", end=" ")
       print("\n", end="")
-
-
-
-
-
-
-# HW_CFG = "WAESP32AU1V000"
-# #if (len(sys.argv) > 1):
-# #  HW_CFG = sys.argv[1]
-# #  print(sys.argv[1])
-# 
-# FREQ_MHZ = 1
-# #if (len(sys.argv) > 1):
-# #  FREQ_MHZ = int(sys.argv[2])
-# #  print(sys.argv[2])
-# 
-# 
-# 
-# 
-# # Using readlines()
-# file1 = open("logs/" + HW_CFG + ".log", 'r')
-# Lines = file1.readlines()
-#  
-# count = 0
-# # Strips the newline character
-# test = {}
-# test_name = ""
-# test_cycle = 0
-# test_speed_norm = 1
-# test_speed_rel = 1
-# 
-# for line in Lines:
-#     if (line[0:11] == "TEST NAME: "):
-#       test_name = line[11:]
-#       test_name = test_name.replace("\n", "")
-#     if (line[0:13] == "Real cycles: "):
-#       test_cycle = int(line[13:])
-# 
-#       if (test_name != ""):
-#         test[test_name] = [test_cycle, 0.0, 0.0, 0.0]
-#         test_name = ""
-#         test_cycle = 0
-# 
-# if (len(test) > 0):
-#   for t in test:
-#     test[t][1] = test[t][0] * (1/(FREQ_MHZ * 1000000))
-#     test[t][2] = test[t][1] / FREQ_MHZ
-#     test_speed_norm = test_speed_norm * test[t][2]
-#     if t in REF:
-#       test[t][3] = REF[t][0] / test[t][2]
-#       test_speed_rel = test_speed_rel * test[t][3]
-#     else:
-#       test[t][3] = 1.0
-# 
-#   test_speed_norm = pow(test_speed_norm, 1/len(test))
-#   test_speed_rel = pow(test_speed_rel, 1/len(REF))
-# else:
-#   print("No detected test.")
-# 
-# for t in test:
-#   print(t + ": " + str(test[t]))
-# 
-# print(test_speed_norm)
-# print(test_speed_rel)
