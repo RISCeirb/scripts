@@ -45,6 +45,7 @@ for c in CONFIG:
   TEST[c].append({})
   test_name = ""
   test_cycle = 0
+  test_instr = 0
   test_speed_norm = 1
   test_speed_rel = 1
 
@@ -53,30 +54,40 @@ for c in CONFIG:
       if (l[0:11] == "EXEC NAME: "):
         test_name = l[11:]
         test_name = test_name.replace("\n", "")
+        test_cycle = 0
+        test_instr = 0
+        TEST[c][0][test_name] = [0, 0, 0.0, 0.0, 0.0, 1.0]
       if (l[0:13] == "Real cycles: "):
         test_cycle = int(l[13:])
-
-        if (test_name != ""):
-          TEST[c][0][test_name] = [test_cycle, 0.0, 0.0, 0.0]
-          test_name = ""
-          test_cycle = 0
+        TEST[c][0][test_name][0] = test_cycle
+          
+      if (l[0:19] == "Real instructions: "):
+        print("REALI")
+        print(l)
+        print(l[19:])
+        test_instr = int(l[19:])
+        TEST[c][0][test_name][1] = test_instr
+        TEST[c][0][test_name][5] = (test_instr / test_cycle)
 
   # Computes normalized/relative speed
   if (len(TEST[c][0]) > 0):
     for t in TEST[c][0]:
-      TEST[c][0][t][1] = TEST[c][0][t][0] * (1/(FREQ_MHZ * 1000000))
-      TEST[c][0][t][2] = TEST[c][0][t][1] / FREQ_MHZ
-      test_speed_norm = test_speed_norm * TEST[c][0][t][2]
+      cpi = TEST[c][0][t][5]
+      TEST[c][0][t][2] = TEST[c][0][t][0] * (1/(FREQ_MHZ * 1000000))
+      TEST[c][0][t][3] = TEST[c][0][t][2] / FREQ_MHZ
+      test_speed_norm = test_speed_norm * TEST[c][0][t][3]
       if t in REF:
-        TEST[c][0][t][3] = REF[t][0] / TEST[c][0][t][2]
-        test_speed_rel = test_speed_rel * TEST[c][0][t][3]
+        TEST[c][0][t][4] = REF[t][0] / TEST[c][0][t][3]
+        test_speed_rel = test_speed_rel * TEST[c][0][t][4]
       else:
-        TEST[c][0][t][3] = 1.0
+        TEST[c][0][t][4] = 1.0
 
     # Normalized speed
     TEST[c].append(pow(test_speed_norm, 1/len(TEST[c][0])))
     # Relative speed
     TEST[c].append(pow(test_speed_rel, 1/len(REF)))
+    # CPI
+    TEST[c].append(pow(cpi, 1/len(REF)))
   else:
     print("No detected test.")
 
@@ -89,21 +100,18 @@ if (len(TEST) > 1):
         print(ccmp + " compared with " + cref + ".")
         nsametest = 0
         speed_rel = 1.0
-        TEST[ccmp][3][cref] = []
-        TEST[ccmp][3][cref].append({})
+        TEST[ccmp][4][cref] = []
+        TEST[ccmp][4][cref].append({})
         for t in TEST[ccmp][0]:
           if t in TEST[cref][0]:
             nsametest = nsametest + 1
-            TEST[ccmp][3][cref][0][t] = TEST[cref][0][t][2] / TEST[ccmp][0][t][2]
-            speed_rel = speed_rel * TEST[ccmp][3][cref][0][t]
+            TEST[ccmp][4][cref][0][t] = TEST[cref][0][t][3] / TEST[ccmp][0][t][3]
+            speed_rel = speed_rel * TEST[ccmp][4][cref][0][t]
           else:
-            TEST[ccmp][3][cref][0][t] = 1.0
-        TEST[ccmp][3][cref].append(nsametest)
-        TEST[ccmp][3][cref].append(pow(speed_rel, 1/nsametest))
+            TEST[ccmp][4][cref][0][t] = 1.0
+        TEST[ccmp][4][cref].append(nsametest)
+        TEST[ccmp][4][cref].append(pow(speed_rel, 1/nsametest))
         
-
-
-
 # Display final report
 if (USE_DISPLAY_REPORT):
   print ("FINAL REPORT:")
@@ -113,25 +121,28 @@ if (USE_DISPLAY_REPORT):
     print("Normalized speed: " + "{:.3f}".format(TEST[c][1]))
     print("Relative speed:   " + "{:.3f}".format(TEST[c][2]))
     if (len(TEST) > 1):
-        for cref in TEST[c][3]:
-          print(cref + ":   " + "{:.3f}".format(TEST[c][3][cref][2]))
+        for cref in TEST[c][4]:
+          print(cref + ":   " + "{:.3f}".format(TEST[c][4][cref][2]))
             
     print("Individual test results:")
     for t in TEST[c][0]:
       print("  " + t + ": ")
       print("    Cycles:           " + str(TEST[c][0][t][0]))
-      print("    Time(s):          " + "{:.3f}".format(TEST[c][0][t][1]))
-      print("    Normalized speed: " + "{:.3f}".format(TEST[c][0][t][2]))
-      print("    Relative speed:   " + "{:.3f}".format(TEST[c][0][t][3]))
+      print("    Instructions:     " + str(TEST[c][0][t][1]))
+      print("    Time(s):          " + "{:.3f}".format(TEST[c][0][t][2]))
+      print("    Normalized speed: " + "{:.3f}".format(TEST[c][0][t][3]))
+      print("    Relative speed:   " + "{:.3f}".format(TEST[c][0][t][4]))
       if (len(TEST) > 1):
-        for cref in TEST[c][3]:
-          if t in TEST[c][3][cref][0]:
-            print("    " + cref + ":   " + "{:.3f}".format(TEST[c][3][cref][0][t]))
+        for cref in TEST[c][4]:
+          if t in TEST[c][4][cref][0]:
+            print("      " + cref + ": " + "{:.3f}".format(TEST[c][4][cref][0][t]))
+      print("    CPI:              " + "{:.3f}".format(TEST[c][0][t][5]))
 
 if (USE_COMPARE_REPORT):
   print("\n")
   if (len(TEST) > 1):
     print("              ", end="")
+    print("      CPI     ", end=" ")
     print("   Reference  ", end=" ")
     for cref in TEST:
       print(cref, end=" ")
@@ -139,10 +150,11 @@ if (USE_COMPARE_REPORT):
 
     for ccmp in TEST:
       print(ccmp, end=" ")
+      print('{:^14s}'.format("{:.3f}".format(TEST[ccmp][0][t][5])), end=" ")
       print('{:^14s}'.format("{:.3f}".format(TEST[ccmp][2])), end=" ")
       for cref in TEST:
         if (ccmp != cref):
-          print('{:^14s}'.format("{:.3f}".format(TEST[ccmp][3][cref][2])), end=" ")
+          print('{:^14s}'.format("{:.3f}".format(TEST[ccmp][4][cref][2])), end=" ")
           #print("0.000", end=" ")
         else:
           print('{:^14s}'.format("X.XXX"), end=" ")
