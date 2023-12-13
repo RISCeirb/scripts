@@ -1,5 +1,20 @@
-import sys
+###
+ # File: parse_log.py                                                          #
+ # Created Date: 2023-11-20 02:03:00 pm                                        #
+ # Author: Mathieu Escouteloup                                                 #
+ # -----                                                                       #
+ # Last Modified: 2023-12-11 09:50:02 am                                       #
+ # Modified By: Mathieu Escouteloup                                            #
+ # Email: mathieu.escouteloup@ims-bordeaux.com                                 #
+ # -----                                                                       #
+ # License: See LICENSE.md                                                     #
+ # Copyright (c) 2023 HerdWare                                                 #
+ # -----                                                                       #
+ # Description:                                                                #
+###
 
+
+import sys
 
 CONFIG = {}
 TEST = {}

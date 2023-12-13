@@ -1,16 +1,18 @@
-'''
-File: udp_display.py
-Created Date: 2023-07-25 11:26:41 am
-Author: Mathieu Escouteloup
------
-Last Modified: 2023-07-26 03:45:01 pm
-Modified By: Mathieu Escouteloup
------
-License: See LICENSE.md
-Copyright (c) 2023 HerdWare
------
-Description: 
-'''
+###
+ # File: udp_display.py                                                        #
+ # Created Date: 2023-07-25 11:26:41 am                                        #
+ # Author: Mathieu Escouteloup                                                 #
+ # -----                                                                       #
+ # Last Modified: 2023-12-11 09:51:25 am                                       #
+ # Modified By: Mathieu Escouteloup                                            #
+ # Email: mathieu.escouteloup@ims-bordeaux.com                                 #
+ # -----                                                                       #
+ # License: See LICENSE.md                                                     #
+ # Copyright (c) 2023 HerdWare                                                 #
+ # -----                                                                       #
+ # Description:                                                                #
+###
+
 
 import socket
 

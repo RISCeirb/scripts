@@ -1,23 +1,23 @@
-'''
-File: uart_display.py
-Created Date: 2023-02-26 08:53:02 pm
-Author: Mathieu Escouteloup
------
-Last Modified: 2023-10-17 04:12:19 pm
-Modified By: Mathieu Escouteloup
------
-License: See LICENSE.md
-Copyright (c) 2023 HerdWare
------
-Description: 
-'''
+###
+ # File: uart_display.py                                                       #
+ # Created Date: 2023-02-26 08:53:02 pm                                        #
+ # Author: Mathieu Escouteloup                                                 #
+ # -----                                                                       #
+ # Last Modified: 2023-12-11 09:51:13 am                                       #
+ # Modified By: Mathieu Escouteloup                                            #
+ # Email: mathieu.escouteloup@ims-bordeaux.com                                 #
+ # -----                                                                       #
+ # License: See LICENSE.md                                                     #
+ # Copyright (c) 2023 HerdWare                                                 #
+ # -----                                                                       #
+ # Description:                                                                #
+###
 
 
 import serial 
 import random
 import time
 import sys
-
 
 SERIAL_PORT = "/dev/ttyUSB3"
 if (len(sys.argv) > 1):
