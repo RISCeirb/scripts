@@ -44,7 +44,6 @@ with open(csvname, newline='') as csvfile:
     for t0 in range(len(csvdata)):
       timeline.append(int(csvdata[t0]))
 
-print(timetype)
 if (timetype == "array"):
   plt.figure(figsize=(element, element))
   c = plt.imshow(timearray)
@@ -57,7 +56,6 @@ if (timetype == "line"):
   xlist = range(len(timeline))
   ylist = [0]
 
-print(timetype)
 plt.colorbar(c)
 plt.title('Measured timings by spy from trojan.', fontweight ="bold", pad=40) 
 plt.xlabel("Trojan")
@@ -65,6 +63,4 @@ plt.xticks(xlist)
 plt.ylabel("Spy")
 plt.yticks(ylist)
 #plt.show()
-print(timetype)
 plt.savefig(pngname)
-print(timetype)
