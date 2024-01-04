@@ -29,11 +29,11 @@ TIME_LINE_TEST=" 	rsb"
 for test in ${TIME_ARRAY_TEST}
 do
   ${SIM_DIR}/${HW_CFG} --name ${test} --mode csv --hpc --boot ${HEX_DIR}/${test}.boot8.hex --irom ${HEX_DIR}/${test}.irom8.hex --csv ${LOG_DIR}/${test}_${SW_CFG}.csv --vcd ${VCD_DIR}/${test}_${SW_CFG}.vcd; \
-	python3 tools/bench-time/csv_display.py array ${LOG_DIR}/${test}_${SW_CFG}.csv ${LOG_DIR}/${test}_${SW_CFG}.png
+	python3 scripts/bench-time/csv_display.py array ${LOG_DIR}/${test}_${SW_CFG}.csv ${LOG_DIR}/${test}_${SW_CFG}.png
 done
 
 for test in ${TIME_LINE_TEST}
 do
   ${SIM_DIR}/${HW_CFG} --name ${test} --mode csv --hpc --boot ${HEX_DIR}/${test}.boot8.hex --irom ${HEX_DIR}/${test}.irom8.hex --csv ${LOG_DIR}/${test}_${SW_CFG}.csv --vcd ${VCD_DIR}/${test}_${SW_CFG}.vcd; \
-	python3 tools/bench-time/csv_display.py line ${LOG_DIR}/${test}_${SW_CFG}.csv ${LOG_DIR}/${test}_${SW_CFG}.png
+	python3 scripts/bench-time/csv_display.py line ${LOG_DIR}/${test}_${SW_CFG}.csv ${LOG_DIR}/${test}_${SW_CFG}.png
 done

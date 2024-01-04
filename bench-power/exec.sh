@@ -21,5 +21,5 @@ POWER_TEST="chain"
 # ******************************
 ${SIM_DIR}/${HW_CFG} --name ${POWER_TEST} --mode exec --hpc --boot ${HEX_DIR}/${POWER_TEST}.boot8.hex --irom ${HEX_DIR}/${POWER_TEST}.irom8.hex --vcd ${VCD_DIR}/${POWER_TEST}_${SW_CFG}.vcd
 mkdir -p ${LOG_DIR}
-python3 tools/bench-power/vcd_analysis.py ${VCD_DIR}/${POWER_TEST}_${SW_CFG}.vcd ${LOG_DIR}/ | tee -a ${LOG_DIR}/bench-power.log
+python3 scripts/bench-power/vcd_analysis.py ${VCD_DIR}/${POWER_TEST}_${SW_CFG}.vcd ${LOG_DIR}/ | tee -a ${LOG_DIR}/bench-power.log
 
