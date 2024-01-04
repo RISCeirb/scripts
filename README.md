@@ -1,1 +1,1 @@
-# HerdWare tools
+# HerdWare scripts
