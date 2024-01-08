@@ -1,4 +1,4 @@
-BRANCH=crs-sim
+BRANCH=hw
 PRJ_DIR=`pwd`
 
 git checkout ${BRANCH}
