@@ -1,4 +1,4 @@
-BRANCH=crs-sim
+BRANCH=hw
 PRJ_DIR=`pwd`
 
 git checkout ${BRANCH}
@@ -60,3 +60,5 @@ git pull origin ${BRANCH}
 cd ${PRJ_DIR}/scripts
 git checkout ${BRANCH}
 git pull origin ${BRANCH}
+
+cd ${PRJ_DIR}
