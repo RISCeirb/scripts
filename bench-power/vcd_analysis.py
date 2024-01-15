@@ -3,12 +3,12 @@
  # Created Date: 2023-12-08 03:12:11 pm                                        #
  # Author: Mathieu Escouteloup                                                 #
  # -----                                                                       #
- # Last Modified: 2023-12-15 11:31:29 am                                       #
+ # Last Modified: 2024-01-15 02:14:24 pm                                       #
  # Modified By: Mathieu Escouteloup                                            #
  # Email: mathieu.escouteloup@ims-bordeaux.com                                 #
  # -----                                                                       #
  # License: See LICENSE.md                                                     #
- # Copyright (c) 2023 HerdWare                                                 #
+ # Copyright (c) 2024 HerdWare                                                 #
  # -----                                                                       #
  # Description:                                                                #
 ###
@@ -21,7 +21,7 @@ DATA32 = [
 #  ['0x04ab7a33', '0xbcec8fc3', '0x632729e9', '0x14e64636', '0x58f8b056', '0x295a9a0e', '0x22216bf6', '0xadc541d7'],  
   ['0x04ab7a33', '0xbcec8fc3', '0x632729e9', '0x14e64636'],  
 ]
-CYCLE_SIG = 'TOP.io_o_dbg_aubrac_0_csr_riscv_cycle[63:0]'
+CYCLE_SIG = 'TOP.io_o_dbg_salers_0_csr_riscv_cycle[63:0]'
 SIG_INCLUDE = [
   'm_pipe.m_back'
 ]
@@ -221,7 +221,8 @@ for test_num in test_list:
     else:
       dstat_dict[test_num][test_cycle] = ddyn_dict[test_num][test_cycle]
       for sig in dstat_dict[test_num][test_cycle - 1]:
-        if (sig not in dstat_dict[test_num][test_cycle - 1]) and (sig not in dvcd_dict[test_num][test_cycle]):
+#        if (sig not in dstat_dict[test_num][test_cycle - 1]) and (sig not in dvcd_dict[test_num][test_cycle]):
+        if (sig in dstat_dict[test_num][test_cycle - 1]) and (sig not in dvcd_dict[test_num][test_cycle]):
           dstat_dict[test_num][test_cycle][sig] = dstat_dict[test_num][test_cycle - 1][sig]
 
 # ******************************

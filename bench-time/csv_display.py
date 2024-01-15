@@ -3,12 +3,12 @@
  # Created Date: 2023-12-11 11:20:03 am                                        #
  # Author: Mathieu Escouteloup                                                 #
  # -----                                                                       #
- # Last Modified: 2023-12-11 05:24:45 pm                                       #
+ # Last Modified: 2024-01-15 11:37:12 am                                       #
  # Modified By: Mathieu Escouteloup                                            #
  # Email: mathieu.escouteloup@ims-bordeaux.com                                 #
  # -----                                                                       #
  # License: See LICENSE.md                                                     #
- # Copyright (c) 2023 HerdWare                                                 #
+ # Copyright (c) 2024 HerdWare                                                 #
  # -----                                                                       #
  # Description:                                                                #
 ###
@@ -51,7 +51,7 @@ if (timetype == "array"):
   ylist = range(element)
 
 if (timetype == "line"):
-  plt.figure(figsize=((len(timeline)), 1))
+  plt.figure(figsize=((len(timeline)), 3))
   c = plt.imshow([timeline])
   xlist = range(len(timeline))
   ylist = [0]
