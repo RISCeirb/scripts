@@ -3,7 +3,7 @@
  # Created Date: 2023-12-08 03:12:11 pm                                        #
  # Author: Mathieu Escouteloup                                                 #
  # -----                                                                       #
- # Last Modified: 2024-01-15 02:14:24 pm                                       #
+ # Last Modified: 2024-01-16 03:14:19 pm                                       #
  # Modified By: Mathieu Escouteloup                                            #
  # Email: mathieu.escouteloup@ims-bordeaux.com                                 #
  # -----                                                                       #
@@ -255,6 +255,8 @@ for test_num in test_list:
           print("- Full: " + str(sig_info[0]) + " -> " + str(sig_info[1]))
 
 # Displays leaky signals
+ddyn_sig_all = []
+trans_sig_all = []
 for test_num in test_list:
   print("")
   print("Test number: " + str(test_num))
@@ -263,6 +265,8 @@ for test_num in test_list:
     print("Number of leaky signals (dynamic direct data): " + str(len(ddyn_sig[test_num])))
     for s in ddyn_sig[test_num]:
       print(s)
+      if s not in ddyn_sig_all:
+        ddyn_sig_all.append(s)
 
   if (SEARCH_TRANS):
     trans_sig[test_num].sort()
@@ -270,6 +274,22 @@ for test_num in test_list:
     print("Number of leaky signals (transitions): " + str(len(trans_sig[test_num])))
     for s in trans_sig[test_num]:
       print(s)
+      if s not in trans_sig_all:
+        trans_sig_all.append(s)
+
+print("")
+print("Global result (all tests):")
+if (SEARCH_DATA):
+  ddyn_sig_all.sort()
+  print("Number of leaky signals (dynamic direct data): " + str(len(ddyn_sig_all)))
+  for s in ddyn_sig_all:
+    print(s)
+if (SEARCH_TRANS):
+  trans_sig_all.sort()
+  print("")
+  print("Number of leaky signals (transitions): " + str(len(trans_sig_all)))
+  for s in trans_sig_all:
+    print(s)
 
 # ******************************
 #            DISPLAY
