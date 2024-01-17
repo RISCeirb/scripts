@@ -3,7 +3,7 @@
  # Created Date: 2023-12-08 03:12:11 pm                                        #
  # Author: Mathieu Escouteloup                                                 #
  # -----                                                                       #
- # Last Modified: 2024-01-16 03:14:19 pm                                       #
+ # Last Modified: 2024-01-17 11:16:38 am                                       #
  # Modified By: Mathieu Escouteloup                                            #
  # Email: mathieu.escouteloup@ims-bordeaux.com                                 #
  # -----                                                                       #
@@ -21,7 +21,7 @@ DATA32 = [
 #  ['0x04ab7a33', '0xbcec8fc3', '0x632729e9', '0x14e64636', '0x58f8b056', '0x295a9a0e', '0x22216bf6', '0xadc541d7'],  
   ['0x04ab7a33', '0xbcec8fc3', '0x632729e9', '0x14e64636'],  
 ]
-CYCLE_SIG = 'TOP.io_o_dbg_salers_0_csr_riscv_cycle[63:0]'
+CYCLE_SIG = 'TOP.io_o_dbg_hart_0_csr_riscv_cycle[63:0]'
 SIG_INCLUDE = [
   'm_pipe.m_back'
 ]
