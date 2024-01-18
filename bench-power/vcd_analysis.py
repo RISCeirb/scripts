@@ -33,7 +33,7 @@ TRIGGER_SIG = 'TOP.io_b_gpio_2_out[31:0]'
 TRIGGER_BIT = 29
 SEARCH_DATA = True
 SEARCH_TRANS = True
-DISPLAY_ZERO = False
+DISPLAY_ZERO = True
 
 vcdname = sys.argv[1]
 vcd = VCDVCD(vcdname)
