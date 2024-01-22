@@ -1,4 +1,4 @@
-BRANCH=hw
+BRANCH=riscv
 PRJ_DIR=`pwd`
 
 git checkout ${BRANCH}
