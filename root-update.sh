@@ -1,4 +1,4 @@
-BRANCH_PRJ=riscv
+BRANCH_PRJ=riscv-fpga
 BRANCH_DEP=riscv
 PRJ_DIR=`pwd`
 
@@ -35,16 +35,16 @@ git checkout ${BRANCH_PRJ}
 git pull origin ${BRANCH_PRJ}
 
 cd ${PRJ_DIR}/sw/bench-isa
-git checkout ${BRANCH_PRJ}
-git pull origin ${BRANCH_PRJ}
+git checkout ${BRANCH_DEP}
+git pull origin ${BRANCH_DEP}
 
 cd ${PRJ_DIR}/sw/bench-time
-git checkout ${BRANCH_PRJ}
-git pull origin ${BRANCH_PRJ}
+git checkout ${BRANCH_DEP}
+git pull origin ${BRANCH_DEP}
 
 cd ${PRJ_DIR}/sw/bench-power
-git checkout ${BRANCH_PRJ}
-git pull origin ${BRANCH_PRJ}
+git checkout ${BRANCH_DEP}
+git pull origin ${BRANCH_DEP}
 
 cd ${PRJ_DIR}/sw/lib-herd
 git checkout ${BRANCH_PRJ}
@@ -55,8 +55,8 @@ git checkout ${BRANCH_PRJ}
 git pull origin ${BRANCH_PRJ}
 
 cd ${PRJ_DIR}/sw/embench-iot
-git checkout ${BRANCH_PRJ}
-git pull origin ${BRANCH_PRJ}
+git checkout ${BRANCH_DEP}
+git pull origin ${BRANCH_DEP}
 
 cd ${PRJ_DIR}/scripts
 git checkout ${BRANCH_PRJ}
