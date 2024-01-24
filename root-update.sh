@@ -59,7 +59,7 @@ git checkout ${BRANCH_PRJ}
 git pull origin ${BRANCH_PRJ}
 
 cd ${PRJ_DIR}/scripts
-git checkout ${BRANCH_DEP}
-git pull origin ${BRANCH_DEP}
+git checkout ${BRANCH_PRJ}
+git pull origin ${BRANCH_PRJ}
 
 cd ${PRJ_DIR}
