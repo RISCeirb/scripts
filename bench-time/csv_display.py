@@ -3,7 +3,7 @@
  # Created Date: 2023-12-11 11:20:03 am                                        #
  # Author: Mathieu Escouteloup                                                 #
  # -----                                                                       #
- # Last Modified: 2024-01-15 11:37:12 am                                       #
+ # Last Modified: 2024-01-22 10:23:42 am                                       #
  # Modified By: Mathieu Escouteloup                                            #
  # Email: mathieu.escouteloup@ims-bordeaux.com                                 #
  # -----                                                                       #
@@ -48,13 +48,17 @@ if (timetype == "array"):
   plt.figure(figsize=(element, element))
   c = plt.imshow(timearray)
   xlist = range(element)
+  plt.xlim([-0.5, (element - 1 + 0.5)])
   ylist = range(element)
+  plt.ylim([-0.5, (element - 1 + 0.5)])
 
 if (timetype == "line"):
   plt.figure(figsize=((len(timeline)), 3))
   c = plt.imshow([timeline])
   xlist = range(len(timeline))
+  plt.xlim([-0.5, (len(timeline) - 1)])
   ylist = [0]
+  plt.ylim([-0.5, 0.5])
 
 plt.colorbar(c)
 plt.title('Measured timings by spy from trojan.', fontweight ="bold", pad=40) 
