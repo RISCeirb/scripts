@@ -3,7 +3,7 @@
  # Created Date: 2023-12-11 11:20:03 am                                        #
  # Author: Mathieu Escouteloup                                                 #
  # -----                                                                       #
- # Last Modified: 2024-01-22 10:23:42 am                                       #
+ # Last Modified: 2024-01-29 09:46:38 am                                       #
  # Modified By: Mathieu Escouteloup                                            #
  # Email: mathieu.escouteloup@ims-bordeaux.com                                 #
  # -----                                                                       #
@@ -61,10 +61,10 @@ if (timetype == "line"):
   plt.ylim([-0.5, 0.5])
 
 plt.colorbar(c)
-plt.title('Measured timings by spy from trojan.', fontweight ="bold", pad=40) 
-plt.xlabel("Trojan")
+# plt.title('Measured timings by spy from trojan.', fontweight ="bold", pad=40) 
+plt.xlabel("Trojan", fontsize=12)
 plt.xticks(xlist)
-plt.ylabel("Spy")
+plt.ylabel("Spy", fontsize=12)
 plt.yticks(ylist)
-#plt.show()
+# plt.show()
 plt.savefig(pngname)

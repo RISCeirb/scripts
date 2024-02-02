@@ -3,7 +3,7 @@
  # Created Date: 2023-12-08 03:12:11 pm                                        #
  # Author: Mathieu Escouteloup                                                 #
  # -----                                                                       #
- # Last Modified: 2024-01-17 05:32:33 pm                                       #
+ # Last Modified: 2024-01-29 10:49:59 am                                       #
  # Modified By: Mathieu Escouteloup                                            #
  # Email: mathieu.escouteloup@ims-bordeaux.com                                 #
  # -----                                                                       #
@@ -385,7 +385,20 @@ for test_num in test_list:
     if (DISPLAY_ZERO or any(trans_graph[test_num][d32_grp][len(DATA32[d32_grp])])):   
       plt.clf()    
       plt.plot(trans_graph[test_num][d32_grp][len(DATA32[d32_grp])])
-      plt.savefig(pngpath + "/test" + str(test_num) + "_trans_" + str(d32_grp) + "_" + "any" + "_to_" + "any" + ".png")
+      plt.savefig(pngpath + "/test" + str(test_num) + "_trans_" + str(d32_grp) + "_" + "any" + "_to_" + "any_merge" + ".png")
+
+      plt.clf()
+      for d32_0 in range(len(DATA32[d32_grp])):
+        for d32_1 in range(len(DATA32[d32_grp])):
+          if (d32_0 != d32_1):          
+            if (d32_1 > d32_0):
+              if (any(trans_graph[test_num][d32_grp][d32_0][d32_1 - 1])):
+                plt.plot(trans_graph[test_num][d32_grp][d32_0][d32_1 - 1], label="op" + str(d32_0) + " ^ op" + str(d32_1), linewidth=0.5)                  
+            else:
+              if (any(trans_graph[test_num][d32_grp][d32_0][d32_1])):
+                plt.plot(trans_graph[test_num][d32_grp][d32_0][d32_1], label="op" + str(d32_0) + " ^ op" + str(d32_1), linewidth=0.5) 
+      plt.legend()
+      plt.savefig(pngpath + "/test" + str(test_num) + "_trans_" + str(d32_grp) + "_" + "any" + "_to_" + "any_split" + ".png")            
 
 # ******************************
 #            DEBUG
