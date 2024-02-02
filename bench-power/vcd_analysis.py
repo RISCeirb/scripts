@@ -3,7 +3,7 @@
  # Created Date: 2023-12-08 03:12:11 pm                                        #
  # Author: Mathieu Escouteloup                                                 #
  # -----                                                                       #
- # Last Modified: 2024-01-17 05:32:33 pm                                       #
+ # Last Modified: 2024-02-02 08:31:34 am                                       #
  # Modified By: Mathieu Escouteloup                                            #
  # Email: mathieu.escouteloup@ims-bordeaux.com                                 #
  # -----                                                                       #
@@ -23,7 +23,7 @@ DATA32 = [
 ]
 CYCLE_SIG = 'TOP.io_o_sim_hart_0_csr_riscv_cycle[63:0]'
 SIG_INCLUDE = [
-  'm_pipe.m_back'
+  'm_pipe'
 ]
 SIG_EXCLUDE = [
   'sbe'
