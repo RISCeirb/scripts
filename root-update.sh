@@ -1,14 +1,14 @@
-BRANCH_PRJ=riscv
-BRANCH_PRJ=riscv
+BRANCH_PRJ=riscv-ooo
+BRANCH_DEP=riscv
 PRJ_DIR=`pwd`
 
-git checkout ${BRANCH_PRJ}
-git pull origin ${BRANCH_PRJ}
+git checkout ${BRANCH_DEP}
+git pull origin ${BRANCH_DEP}
 git submodule update
 
 cd ${PRJ_DIR}/hw/common
-git checkout ${BRANCH_PRJ}
-git pull origin ${BRANCH_PRJ}
+git checkout ${BRANCH_DEP}
+git pull origin ${BRANCH_DEP}
 
 cd ${PRJ_DIR}/hw/core/aubrac
 git checkout ${BRANCH_PRJ}
@@ -19,8 +19,8 @@ git checkout ${BRANCH_PRJ}
 git pull origin ${BRANCH_PRJ}
 
 cd ${PRJ_DIR}/hw/core/abondance
-git checkout ${BRANCH_PRJ}
-git pull origin ${BRANCH_PRJ}
+git checkout ${BRANCH_DEP}
+git pull origin ${BRANCH_DEP}
 
 cd ${PRJ_DIR}/hw/mem/hay
 git checkout ${BRANCH_PRJ}
@@ -59,7 +59,7 @@ git checkout ${BRANCH_PRJ}
 git pull origin ${BRANCH_PRJ}
 
 cd ${PRJ_DIR}/scripts
-git checkout ${BRANCH_PRJ}
-git pull origin ${BRANCH_PRJ}
+git checkout ${BRANCH_DEP}
+git pull origin ${BRANCH_DEP}
 
 cd ${PRJ_DIR}
