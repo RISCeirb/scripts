@@ -1,5 +1,5 @@
 BRANCH_PRJ=riscv
-BRANCH_DEP=riscv
+BRANCH_PRJ=riscv
 PRJ_DIR=`pwd`
 
 git checkout ${BRANCH_PRJ}
