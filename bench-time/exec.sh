@@ -20,7 +20,8 @@ TIME_ARRAY_TEST=" l1d \
 									btb \
 									bht \
 									pftchi \
-									pftchd"
+									pftchd \
+									trans_bht_l1d"
 TIME_LINE_TEST=" 	rsb"
 
 # ******************************
