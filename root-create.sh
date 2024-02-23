@@ -1,4 +1,4 @@
-BRANCH_PRJ=riscv-ooo
+BRANCH_PRJ=riscv-priv
 BRANCH_DEP=riscv
 PRJ_DIR=`pwd`
 
