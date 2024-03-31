@@ -3,12 +3,12 @@
  # Created Date: 2023-02-26 08:53:02 pm                                        #
  # Author: Mathieu Escouteloup                                                 #
  # -----                                                                       #
- # Last Modified: 2023-12-11 09:51:13 am                                       #
+ # Last Modified: 2024-03-31 03:43:07 pm                                       #
  # Modified By: Mathieu Escouteloup                                            #
  # Email: mathieu.escouteloup@ims-bordeaux.com                                 #
  # -----                                                                       #
  # License: See LICENSE.md                                                     #
- # Copyright (c) 2023 HerdWare                                                 #
+ # Copyright (c) 2024 HerdWare                                                 #
  # -----                                                                       #
  # Description:                                                                #
 ###
@@ -19,7 +19,7 @@ import random
 import time
 import sys
 
-SERIAL_PORT = "/dev/ttyUSB3"
+SERIAL_PORT = "/dev/ttyUSB1"
 if (len(sys.argv) > 1):
   SERIAL_PORT = sys.argv[1]
 

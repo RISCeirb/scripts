@@ -51,36 +51,21 @@ git pull -v origin ${BRANCH_DEP}
 
 sleep 4s
 cd ${PRJ_DIR}/sw/bench-isa
-<<<<<<< HEAD
 git checkout ${BRANCH_PRJ}
 git pull -v origin ${BRANCH_PRJ}
 git pull -v origin ${BRANCH_DEP}
-=======
-git checkout ${BRANCH_DEP}
-git pull origin ${BRANCH_DEP}
->>>>>>> 04f7a61db48f6b593c7a1a9ed2195120d23155d7
 
 sleep 4s
 cd ${PRJ_DIR}/sw/bench-time
-<<<<<<< HEAD
 git checkout ${BRANCH_PRJ}
 git pull -v origin ${BRANCH_PRJ}
 git pull -v origin ${BRANCH_DEP}
-=======
-git checkout ${BRANCH_DEP}
-git pull origin ${BRANCH_DEP}
->>>>>>> 04f7a61db48f6b593c7a1a9ed2195120d23155d7
 
 sleep 4s
 cd ${PRJ_DIR}/sw/bench-power
-<<<<<<< HEAD
 git checkout ${BRANCH_PRJ}
 git pull -v origin ${BRANCH_PRJ}
 git pull -v origin ${BRANCH_DEP}
-=======
-git checkout ${BRANCH_DEP}
-git pull origin ${BRANCH_DEP}
->>>>>>> 04f7a61db48f6b593c7a1a9ed2195120d23155d7
 
 sleep 4s
 cd ${PRJ_DIR}/sw/lib-herd
@@ -96,14 +81,9 @@ git pull -v origin ${BRANCH_DEP}
 
 sleep 4s
 cd ${PRJ_DIR}/sw/embench-iot
-<<<<<<< HEAD
 git checkout ${BRANCH_PRJ}
 git pull -v origin ${BRANCH_PRJ}
 git pull -v origin ${BRANCH_DEP}
-=======
-git checkout ${BRANCH_DEP}
-git pull origin ${BRANCH_DEP}
->>>>>>> 04f7a61db48f6b593c7a1a9ed2195120d23155d7
 
 sleep 4s
 cd ${PRJ_DIR}/scripts
