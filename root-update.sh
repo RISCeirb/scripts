@@ -1,5 +1,5 @@
-BRANCH_PRJ=riscv-fpga
-BRANCH_DEP=riscv-priv
+BRANCH_PRJ=riscv-psc
+BRANCH_DEP=riscv-fpga
 PRJ_DIR=`pwd`
 
 git checkout ${BRANCH_PRJ}
