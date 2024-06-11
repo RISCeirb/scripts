@@ -55,25 +55,13 @@ git pull origin ${BRANCH_DEP}
 git push origin ${BRANCH_PRJ}
 
 sleep ${SLEEP_SEC}s
-cd ${PRJ_DIR}/sw/bench-isa
-git checkout -b ${BRANCH_PRJ}
-git pull origin ${BRANCH_DEP}
-git push origin ${BRANCH_PRJ}
-
-sleep ${SLEEP_SEC}s
-cd ${PRJ_DIR}/sw/bench-time
-git checkout -b ${BRANCH_PRJ}
-git pull origin ${BRANCH_DEP}
-git push origin ${BRANCH_PRJ}
-
-sleep ${SLEEP_SEC}s
-cd ${PRJ_DIR}/sw/bench-power
-git checkout -b ${BRANCH_PRJ}
-git pull origin ${BRANCH_DEP}
-git push origin ${BRANCH_PRJ}
-
-sleep ${SLEEP_SEC}s
 cd ${PRJ_DIR}/sw/lib-herd
+git checkout -b ${BRANCH_PRJ}
+git pull origin ${BRANCH_DEP}
+git push origin ${BRANCH_PRJ}
+
+sleep ${SLEEP_SEC}s
+cd ${PRJ_DIR}/sw/bench-isa
 git checkout -b ${BRANCH_PRJ}
 git pull origin ${BRANCH_DEP}
 git push origin ${BRANCH_PRJ}
@@ -91,7 +79,19 @@ git pull origin ${BRANCH_DEP}
 git push origin ${BRANCH_PRJ}
 
 sleep ${SLEEP_SEC}s
-cd ${PRJ_DIR}/scripts
+cd ${PRJ_DIR}/sw/secbench-time
+git checkout -b ${BRANCH_PRJ}
+git pull origin ${BRANCH_DEP}
+git push origin ${BRANCH_PRJ}
+
+sleep ${SLEEP_SEC}s
+cd ${PRJ_DIR}/sw/secbench-power
+git checkout -b ${BRANCH_PRJ}
+git pull origin ${BRANCH_DEP}
+git push origin ${BRANCH_PRJ}
+
+sleep ${SLEEP_SEC}s
+cd ${PRJ_DIR}/tools
 git checkout -b ${BRANCH_PRJ}
 git pull origin ${BRANCH_DEP}
 git push origin ${BRANCH_PRJ}

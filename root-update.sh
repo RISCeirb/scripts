@@ -63,28 +63,14 @@ git pull -v origin ${BRANCH_PRJ}
 git pull -v origin ${BRANCH_DEP}
 
 sleep ${SLEEP_SEC}s
-cd ${PRJ_DIR}/sw/bench-isa
-git checkout ${BRANCH_PRJ}
-git config pull.rebase false
-git pull -v origin ${BRANCH_PRJ}
-git pull -v origin ${BRANCH_DEP}
-
-sleep ${SLEEP_SEC}s
-cd ${PRJ_DIR}/sw/bench-time
-git checkout ${BRANCH_PRJ}
-git config pull.rebase false
-git pull -v origin ${BRANCH_PRJ}
-git pull -v origin ${BRANCH_DEP}
-
-sleep ${SLEEP_SEC}s
-cd ${PRJ_DIR}/sw/bench-power
-git checkout ${BRANCH_PRJ}
-git config pull.rebase false
-git pull -v origin ${BRANCH_PRJ}
-git pull -v origin ${BRANCH_DEP}
-
-sleep ${SLEEP_SEC}s
 cd ${PRJ_DIR}/sw/lib-herd
+git checkout ${BRANCH_PRJ}
+git config pull.rebase false
+git pull -v origin ${BRANCH_PRJ}
+git pull -v origin ${BRANCH_DEP}
+
+sleep ${SLEEP_SEC}s
+cd ${PRJ_DIR}/sw/bench-isa
 git checkout ${BRANCH_PRJ}
 git config pull.rebase false
 git pull -v origin ${BRANCH_PRJ}
@@ -105,7 +91,21 @@ git pull -v origin ${BRANCH_PRJ}
 git pull -v origin ${BRANCH_DEP}
 
 sleep ${SLEEP_SEC}s
-cd ${PRJ_DIR}/scripts
+cd ${PRJ_DIR}/sw/secbench-time
+git checkout ${BRANCH_PRJ}
+git config pull.rebase false
+git pull -v origin ${BRANCH_PRJ}
+git pull -v origin ${BRANCH_DEP}
+
+sleep ${SLEEP_SEC}s
+cd ${PRJ_DIR}/sw/secbench-power
+git checkout ${BRANCH_PRJ}
+git config pull.rebase false
+git pull -v origin ${BRANCH_PRJ}
+git pull -v origin ${BRANCH_DEP}
+
+sleep ${SLEEP_SEC}s
+cd ${PRJ_DIR}/tools
 git checkout ${BRANCH_PRJ}
 git config pull.rebase false
 git pull -v origin ${BRANCH_PRJ}
