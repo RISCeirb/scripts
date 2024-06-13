@@ -1,5 +1,5 @@
-BRANCH_PRJ=riscv-fpga
-BRANCH_DEP=riscv-priv
+BRANCH_PRJ=riscv-priv
+BRANCH_DEP=riscv-fpga
 PRJ_DIR=`pwd`
 SLEEP_SEC=0
 if [ $# -ne 0 ]
