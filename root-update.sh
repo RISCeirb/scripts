@@ -1,5 +1,5 @@
-BRANCH_PRJ=riscv-fpga
-BRANCH_DEP=riscv-priv
+BRANCH_PRJ=riscv
+BRANCH_DEP=riscv-fpga
 PRJ_DIR=`pwd`
 SLEEP_SEC=0
 if [ $# -ne 0 ]
@@ -105,7 +105,7 @@ git pull -v origin ${BRANCH_PRJ}
 git pull -v origin ${BRANCH_DEP}
 
 sleep ${SLEEP_SEC}s
-cd ${PRJ_DIR}/tools
+cd ${PRJ_DIR}/scripts
 git checkout ${BRANCH_PRJ}
 git config pull.rebase false
 git pull -v origin ${BRANCH_PRJ}
