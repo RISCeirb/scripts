@@ -91,7 +91,7 @@ git pull origin ${BRANCH_DEP}
 git push origin ${BRANCH_PRJ}
 
 sleep ${SLEEP_SEC}s
-cd ${PRJ_DIR}/tools
+cd ${PRJ_DIR}/scripts
 git checkout -b ${BRANCH_PRJ}
 git pull origin ${BRANCH_DEP}
 git push origin ${BRANCH_PRJ}
