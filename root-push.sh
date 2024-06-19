@@ -1,11 +1,10 @@
-BRANCH_PRJ=riscv-psc
 PRJ_DIR=`pwd`
+BRANCH_PRJ=$1
 SLEEP_SEC=0
-if [ $# -ne 0 ]
+if [ $# -ge 2 ]
 then
-  SLEEP_SEC=$1
+  SLEEP_SEC=$2
 fi
-
 git checkout ${BRANCH_PRJ}
 git push -v origin ${BRANCH_PRJ}
 

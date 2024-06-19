@@ -15,12 +15,13 @@ export VERILATOR_PATH=${TOOLS_DIR}/verilator/bin
 export VERILATOR_ROOT=${VERILATOR_PATH}
 
 # RISC-V Toolchain
-export RISCV_TOOLCHAIN_PATH=${TOOLS_DIR}/riscv-gnu-toolchain/build/bin
+# export RISCV_TOOLCHAIN_PATH=${TOOLS_DIR}/riscv-gnu-toolchain/build/bin
 
 # HerdWare Toolchain
 export HERD_TOOLCHAIN_PATH=${TOOLS_DIR}/toolchain-man/build/custom/bin
-export HERD_SCRIPTS=${PRJ_DIR}/scripts
 
+# HerdWare variables
+export HERD_SCRIPTS=${PRJ_DIR}/scripts
 export TOOLCHAIN_MAIN=riscv64-unknown-elf
 
 # Add to PATH
