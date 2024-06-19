@@ -1,10 +1,10 @@
-BRANCH_PRJ=custom
-BRANCH_DEP=riscv
 PRJ_DIR=`pwd`
+BRANCH_PRJ=$1
+BRANCH_DEP=$2
 SLEEP_SEC=0
-if [ $# -ne 0 ]
+if [ $# -ge 3 ]
 then
-  SLEEP_SEC=$1
+  SLEEP_SEC=$3
 fi
 
 git checkout -b ${BRANCH_PRJ}
