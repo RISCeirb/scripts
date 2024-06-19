@@ -1,4 +1,4 @@
-BRANCH_PRJ=riscv-fpga
+BRANCH_PRJ=custom
 BRANCH_DEP=riscv
 PRJ_DIR=`pwd`
 SLEEP_SEC=0
