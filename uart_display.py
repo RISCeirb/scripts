@@ -3,7 +3,7 @@
  # Created Date: 2023-02-26 08:53:02 pm                                        #
  # Author: Mathieu Escouteloup                                                 #
  # -----                                                                       #
- # Last Modified: 2024-05-23 03:03:56 pm                                       #
+ # Last Modified: 2024-06-20 05:07:48 pm                                       #
  # Modified By: Mathieu Escouteloup                                            #
  # Email: mathieu.escouteloup@ims-bordeaux.com                                 #
  # -----                                                                       #
@@ -19,7 +19,7 @@ import random
 import time
 import sys
 
-SERIAL_PORT = "/dev/ttyUSB1"
+SERIAL_PORT = "/dev/ttyUSB0"
 if (len(sys.argv) > 1):
   SERIAL_PORT = sys.argv[1]
 

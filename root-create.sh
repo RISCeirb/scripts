@@ -1,4 +1,4 @@
-PRJ_DIR=`pwd`
+PRJ_PATH=`pwd`
 BRANCH_PRJ=$1
 BRANCH_DEP=$2
 SLEEP_SEC=0
@@ -13,87 +13,87 @@ git push origin ${BRANCH_PRJ}
 git submodule update
 
 sleep ${SLEEP_SEC}s
-cd ${PRJ_DIR}/hw/common
+cd ${PRJ_PATH}/hw/common
 git checkout -b ${BRANCH_PRJ}
 git pull origin ${BRANCH_DEP}
 git push origin ${BRANCH_PRJ}
 
 sleep ${SLEEP_SEC}s
-cd ${PRJ_DIR}/hw/core/aubrac
+cd ${PRJ_PATH}/hw/core/aubrac
 git checkout -b ${BRANCH_PRJ}
 git pull origin ${BRANCH_DEP}
 git push origin ${BRANCH_PRJ}
 
 sleep ${SLEEP_SEC}s
-cd ${PRJ_DIR}/hw/core/salers
+cd ${PRJ_PATH}/hw/core/salers
 git checkout -b ${BRANCH_PRJ}
 git pull origin ${BRANCH_DEP}
 git push origin ${BRANCH_PRJ}
 
 sleep ${SLEEP_SEC}s
-cd ${PRJ_DIR}/hw/core/abondance
+cd ${PRJ_PATH}/hw/core/abondance
 git checkout -b ${BRANCH_PRJ}
 git pull origin ${BRANCH_DEP}
 git push origin ${BRANCH_PRJ}
 
 sleep ${SLEEP_SEC}s
-cd ${PRJ_DIR}/hw/mem/hay
+cd ${PRJ_PATH}/hw/mem/hay
 git checkout -b ${BRANCH_PRJ}
 git pull origin ${BRANCH_DEP}
 git push origin ${BRANCH_PRJ}
 
 sleep ${SLEEP_SEC}s
-cd ${PRJ_DIR}/hw/io
+cd ${PRJ_PATH}/hw/io
 git checkout -b ${BRANCH_PRJ}
 git pull origin ${BRANCH_DEP}
 git push origin ${BRANCH_PRJ}
 
 sleep ${SLEEP_SEC}s
-cd ${PRJ_DIR}/hw/pltf/estive
+cd ${PRJ_PATH}/hw/pltf/estive
 git checkout -b ${BRANCH_PRJ}
 git pull origin ${BRANCH_DEP}
 git push origin ${BRANCH_PRJ}
 
 sleep ${SLEEP_SEC}s
-cd ${PRJ_DIR}/sw/lib-herd
+cd ${PRJ_PATH}/sw/lib-herd
 git checkout -b ${BRANCH_PRJ}
 git pull origin ${BRANCH_DEP}
 git push origin ${BRANCH_PRJ}
 
 sleep ${SLEEP_SEC}s
-cd ${PRJ_DIR}/sw/bench-isa
+cd ${PRJ_PATH}/sw/bench-isa
 git checkout -b ${BRANCH_PRJ}
 git pull origin ${BRANCH_DEP}
 git push origin ${BRANCH_PRJ}
 
 sleep ${SLEEP_SEC}s
-cd ${PRJ_DIR}/sw/bare
+cd ${PRJ_PATH}/sw/bare
 git checkout -b ${BRANCH_PRJ}
 git pull origin ${BRANCH_DEP}
 git push origin ${BRANCH_PRJ}
 
 sleep ${SLEEP_SEC}s
-cd ${PRJ_DIR}/sw/embench-iot
+cd ${PRJ_PATH}/sw/embench-iot
 git checkout -b ${BRANCH_PRJ}
 git pull origin ${BRANCH_DEP}
 git push origin ${BRANCH_PRJ}
 
 sleep ${SLEEP_SEC}s
-cd ${PRJ_DIR}/sw/secbench-time
+cd ${PRJ_PATH}/sw/secbench-time
 git checkout -b ${BRANCH_PRJ}
 git pull origin ${BRANCH_DEP}
 git push origin ${BRANCH_PRJ}
 
 sleep ${SLEEP_SEC}s
-cd ${PRJ_DIR}/sw/secbench-power
+cd ${PRJ_PATH}/sw/secbench-power
 git checkout -b ${BRANCH_PRJ}
 git pull origin ${BRANCH_DEP}
 git push origin ${BRANCH_PRJ}
 
 sleep ${SLEEP_SEC}s
-cd ${PRJ_DIR}/scripts
+cd ${PRJ_PATH}/scripts
 git checkout -b ${BRANCH_PRJ}
 git pull origin ${BRANCH_DEP}
 git push origin ${BRANCH_PRJ}
 
-cd ${PRJ_DIR}
+cd ${PRJ_PATH}
