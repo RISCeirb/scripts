@@ -1,27 +1,27 @@
-PRJ_DIR=`pwd`
-TOOLS_DIR=${PRJ_DIR}/tools
+PRJ_PATH=`pwd`
+TOOLS_PATH=${PRJ_PATH}/tools
 
 # SBT
-export SBT_PATH=${TOOLS_DIR}/sbt/bin
+export SBT_PATH=${TOOLS_PATH}/sbt/bin
 
 # Firtool
-export FIRTOOL_PATH=${TOOLS_DIR}/firtool/bin
+export FIRTOOL_PATH=${TOOLS_PATH}/firtool/bin
 
 # GtkWave
-export GTKWAVE_PATH=${TOOLS_DIR}/gtkwave/bin
+export GTKWAVE_PATH=${TOOLS_PATH}/gtkwave/bin
 
 # Verilator
-export VERILATOR_PATH=${TOOLS_DIR}/verilator/bin
+export VERILATOR_PATH=${TOOLS_PATH}/verilator/bin
 export VERILATOR_ROOT=${VERILATOR_PATH}
 
 # RISC-V Toolchain
-# export RISCV_TOOLCHAIN_PATH=${TOOLS_DIR}/riscv-gnu-toolchain/build/bin
+# export RISCV_TOOLCHAIN_PATH=${TOOLS_PATH}/riscv-gnu-toolchain/build/bin
 
 # HerdWare Toolchain
-export HERD_TOOLCHAIN_PATH=${TOOLS_DIR}/toolchain-man/build/custom/bin
+export HERD_TOOLCHAIN_PATH=${TOOLS_PATH}/toolchain-man/build/custom/bin
 
 # HerdWare variables
-export HERD_SCRIPTS=${PRJ_DIR}/scripts
+export HERD_SCRIPTS=${PRJ_PATH}/scripts
 export TOOLCHAIN_MAIN=riscv64-unknown-elf
 
 # Add to PATH
