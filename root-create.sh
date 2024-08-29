@@ -73,6 +73,12 @@ git pull origin ${BRANCH_DEP}
 git push origin ${BRANCH_PRJ}
 
 sleep ${SLEEP_SEC}s
+cd ${PRJ_PATH}/sw/examples
+git checkout -b ${BRANCH_PRJ}
+git pull origin ${BRANCH_DEP}
+git push origin ${BRANCH_PRJ}
+
+sleep ${SLEEP_SEC}s
 cd ${PRJ_PATH}/sw/embench-iot
 git checkout -b ${BRANCH_PRJ}
 git pull origin ${BRANCH_DEP}
