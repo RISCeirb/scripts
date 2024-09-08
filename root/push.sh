@@ -59,6 +59,11 @@ git checkout ${BRANCH_PRJ}
 git push -v origin ${BRANCH_PRJ}
 
 sleep ${SLEEP_SEC}s
+cd ${PRJ_PATH}/sw/examples
+git checkout ${BRANCH_PRJ}
+git push -v origin ${BRANCH_PRJ}
+
+sleep ${SLEEP_SEC}s
 cd ${PRJ_PATH}/sw/embench-iot
 git checkout ${BRANCH_PRJ}
 git push -v origin ${BRANCH_PRJ}
