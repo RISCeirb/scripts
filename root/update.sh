@@ -36,13 +36,6 @@ git pull -v origin ${BRANCH_PRJ}
 git pull -v origin ${BRANCH_DEP}
 
 sleep ${SLEEP_SEC}s
-cd ${PRJ_PATH}/hw/core/abondance
-git checkout ${BRANCH_PRJ}
-git config pull.rebase false
-git pull -v origin ${BRANCH_PRJ}
-git pull -v origin ${BRANCH_DEP}
-
-sleep ${SLEEP_SEC}s
 cd ${PRJ_PATH}/hw/mem/hay
 git checkout ${BRANCH_PRJ}
 git config pull.rebase false
