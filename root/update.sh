@@ -11,6 +11,7 @@ git checkout ${BRANCH_PRJ}
 git config pull.rebase false
 git pull -v origin ${BRANCH_PRJ}
 git pull -v origin ${BRANCH_DEP}
+git submodule init
 git submodule update
 
 sleep ${SLEEP_SEC}s
@@ -29,13 +30,6 @@ git pull -v origin ${BRANCH_DEP}
 
 sleep ${SLEEP_SEC}s
 cd ${PRJ_PATH}/hw/core/salers
-git checkout ${BRANCH_PRJ}
-git config pull.rebase false
-git pull -v origin ${BRANCH_PRJ}
-git pull -v origin ${BRANCH_DEP}
-
-sleep ${SLEEP_SEC}s
-cd ${PRJ_PATH}/hw/core/abondance
 git checkout ${BRANCH_PRJ}
 git config pull.rebase false
 git pull -v origin ${BRANCH_PRJ}
@@ -78,6 +72,13 @@ git pull -v origin ${BRANCH_DEP}
 
 sleep ${SLEEP_SEC}s
 cd ${PRJ_PATH}/sw/bare
+git checkout ${BRANCH_PRJ}
+git config pull.rebase false
+git pull -v origin ${BRANCH_PRJ}
+git pull -v origin ${BRANCH_DEP}
+
+sleep ${SLEEP_SEC}s
+cd ${PRJ_PATH}/sw/examples
 git checkout ${BRANCH_PRJ}
 git config pull.rebase false
 git pull -v origin ${BRANCH_PRJ}

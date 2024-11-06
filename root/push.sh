@@ -24,11 +24,6 @@ git checkout ${BRANCH_PRJ}
 git push -v origin ${BRANCH_PRJ}
 
 sleep ${SLEEP_SEC}s
-cd ${PRJ_PATH}/hw/core/abondance
-git checkout ${BRANCH_PRJ}
-git push -v origin ${BRANCH_PRJ}
-
-sleep ${SLEEP_SEC}s
 cd ${PRJ_PATH}/hw/mem/hay
 git checkout ${BRANCH_PRJ}
 git push -v origin ${BRANCH_PRJ}
@@ -55,6 +50,11 @@ git push -v origin ${BRANCH_PRJ}
 
 sleep ${SLEEP_SEC}s
 cd ${PRJ_PATH}/sw/bare
+git checkout ${BRANCH_PRJ}
+git push -v origin ${BRANCH_PRJ}
+
+sleep ${SLEEP_SEC}s
+cd ${PRJ_PATH}/sw/examples
 git checkout ${BRANCH_PRJ}
 git push -v origin ${BRANCH_PRJ}
 
