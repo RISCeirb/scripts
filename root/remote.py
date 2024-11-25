@@ -3,7 +3,7 @@
  # Created Date: 2024-11-13 09:29:59 am                                        #
  # Author: Mathieu Escouteloup                                                 #
  # -----                                                                       #
- # Last Modified: 2024-11-13 01:47:55 pm                                       #
+ # Last Modified: 2024-11-25 10:06:58 am                                       #
  # Modified By: Mathieu Escouteloup                                            #
  # Email: mathieu.escouteloup@ims-bordeaux.com                                 #
  # -----                                                                       #
@@ -44,8 +44,8 @@ submodules = [
   ["/sw/bare",            "sw/bare"             ],
   ["/sw/examples",        "sw/examples"         ],
   ["/sw/embench-iot",     "sw/embench-iot"      ],
-  ["/sw/secbench-time",   "sw/secbench-time"    ],
-  ["/sw/secbench-power",  "sw/secbench-power"   ],
+  ["/sw/secbench/time",   "sw/secbench/time"    ],
+  ["/sw/secbench/power",  "sw/secbench/power"   ],
   ["/scripts",            "scripts"             ]
 ]
 
