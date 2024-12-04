@@ -3,7 +3,7 @@
  # Created Date: 2024-11-13 09:29:59 am                                        #
  # Author: Mathieu Escouteloup                                                 #
  # -----                                                                       #
- # Last Modified: 2024-11-25 10:12:07 am                                       #
+ # Last Modified: 2024-12-04 11:02:01 am                                       #
  # Modified By: Mathieu Escouteloup                                            #
  # Email: mathieu.escouteloup@ims-bordeaux.com                                 #
  # -----                                                                       #
@@ -34,6 +34,7 @@ submodules = [
   #Path                   Git
   ["/",                   "root"                ],
   ["/hw/common",          "hw/common"           ],
+  ["/hw/core/betizu",     "hw/core-betizu"      ],
   ["/hw/core/aubrac",     "hw/core-aubrac"      ],
   ["/hw/core/salers",     "hw/core-salers"      ],
   ["/hw/mem/hay",         "hw/mem-hay"          ],
