@@ -3,12 +3,12 @@
  # Created Date: 2024-11-13 09:29:59 am                                        #
  # Author: Mathieu Escouteloup                                                 #
  # -----                                                                       #
- # Last Modified: 2024-12-04 11:02:01 am                                       #
+ # Last Modified: 2025-01-14 01:53:49 pm                                       #
  # Modified By: Mathieu Escouteloup                                            #
  # Email: mathieu.escouteloup@ims-bordeaux.com                                 #
  # -----                                                                       #
  # License: See LICENSE.md                                                     #
- # Copyright (c) 2024 HerdWare                                                 #
+ # Copyright (c) 2024 - 2025 HerdWare                                          #
  # -----                                                                       #
  # Description:                                                                #
 ###
@@ -51,11 +51,19 @@ submodules = [
 ]
 
 for sub in submodules:
-  print("Move in: " + sub[0])
-  os.chdir(PRJ_DIR + sub[0])
   if (COMMAND == "add"):
+    print("Move in: " + sub[0])
+    os.chdir(PRJ_DIR + sub[0])
     os.system("git remote " + COMMAND + " " + REMOTE_NAME + " " + REMOTE_LINK + "/" + sub[1] + ".git")
   if (COMMAND == "set-url"):
+    print("Move in: " + sub[0])
+    os.chdir(PRJ_DIR + sub[0])
     os.system("git remote " + COMMAND + " " + REMOTE_NAME + " " + REMOTE_LINK + "/" + sub[1] + ".git")
   if (COMMAND == "remove"):
+    print("Move in: " + sub[0])
+    os.chdir(PRJ_DIR + sub[0])
     os.system("git remote " + COMMAND + " " + REMOTE_NAME)
+  if (COMMAND == "create"):
+    os.system("mkdir -p " + PRJ_DIR + "/" + sub[1] + ".git")
+    os.chdir(PRJ_DIR + "/" + sub[1] + ".git")
+    os.system("git init --bare")
