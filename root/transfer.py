@@ -3,12 +3,12 @@
  # Created Date: 2024-11-13 09:29:59 am                                        #
  # Author: Mathieu Escouteloup                                                 #
  # -----                                                                       #
- # Last Modified: 2025-02-04 04:16:49 pm                                       #
+ # Last Modified: 2025-03-06 01:14:51 pm                                       #
  # Modified By: Mathieu Escouteloup                                            #
  # Email: mathieu.escouteloup@ims-bordeaux.com                                 #
  # -----                                                                       #
  # License: See LICENSE.md                                                     #
- # Copyright (c) 2024 - 2025 HerdWare                                          #
+ # Copyright (c) 2025 HerdWare                                                 #
  # -----                                                                       #
  # Description:                                                                #
 ###
@@ -18,7 +18,7 @@ import os
 import sys
 
 
-parser = argparse.ArgumentParser(description="SecBench Power CW305")
+parser = argparse.ArgumentParser(description="HerdWare transfer manager")
 
 parser.add_argument("-u", "--URL", help="Remote URL", default="git@gitlab.com:herd-ware")
 
