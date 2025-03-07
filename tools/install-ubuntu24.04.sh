@@ -5,6 +5,7 @@ TOOLS_PATH=$1
 SETUP_PATH=$2
 START_PATH=`pwd`
 
+PYTHON_VERSION="3.12.3"
 SBT_VERSION="1.9.7"
 FIRTOOL_VERSION="1.62.0"
 GTKWAVE_VERSION="3.3.117"
@@ -12,14 +13,13 @@ VERILATOR_VERSION="5.028"
 RISCV_TOOLCHAIN=riscv64-unknown-elf
 HERD_SCRIPTS=~/herd-ware/root/main/scripts
 
+INSTALL_PYENV=true
 INSTALL_SBT=true
 INSTALL_FIRTOOL=true
 INSTALL_GTKWAVE_PACK=true
 INSTALL_GTKWAVE_MAN=false
 INSTALL_VERILATOR=true
 INSTALL_RISCV_TOOL=false
-INSTALL_TOOLMAN_RISCV=true
-INSTALL_TOOLMAN_CUSTOM=true
 
 # ******************************
 #             START
@@ -37,11 +37,66 @@ if (( $# > 1 )); then
 fi
 
 # ******************************
+#             PYENV
+# ******************************
+
+
+pyenv install 3.12.3
+pyenv virtualenv 3.12.3 herd
+pyenv activate herd
+pip install -r scripts/pyenv/herd.txt
+
+# Setup script
+{
+  echo '# PYTHON 3.12.3'
+  echo 'export PATH=~/.pyenv/bin:\${PATH}'
+  echo 'export PATH=~/.pyenv/shims:\${PATH}'
+  echo 'eval "$(pyenv init -)"'
+  echo 'eval \"$(pyenv virtualenv-init -)\"'
+  echo 'pyenv activate herd'
+} >> setup.sh
+
+
+
+if [ "${INSTALL_PYENV}" = true ]; then 
+  # Dependencies
+  sudo apt-get install -y git build-essential libssl-dev zlib1g-dev
+  sudo apt-get install -y libbz2-dev libreadline-dev libsqlite3-dev wget curl
+  sudo apt-get install -y libncurses5-dev libncursesw5-dev xz-utils tk-dev libffi-dev liblzma-dev
+  sudo apt-get install -y python3-openssl python3-venv
+
+  # Install
+  curl https://pyenv.run | bash
+
+  export PATH=${PATH}:~/.pyenv/bin
+  export PATH=${PATH}:~/.pyenv/shims
+  eval "$(pyenv init -)"
+  eval "$(pyenv virtualenv-init -)"
+
+  pyenv install ${PYTHON_VERSION}
+  pyenv virtualenv ${PYTHON_VERSION} herd
+  pyenv activate herd
+  pip install -r scripts/pyenv/herd.txt
+
+  # Setup script
+  if (( $# > 1 )); then
+    {
+      echo '# PYTHON ${PYTHON_VERSION}'
+      echo 'export PATH=~/.pyenv/bin:\${PATH}'
+      echo 'export PATH=~/.pyenv/shims:\${PATH}'
+      echo 'eval "$(pyenv init -)"'
+      echo 'eval "$(pyenv virtualenv-init -)"'
+      echo 'pyenv activate herd'
+    } >> ${SETUP_PATH}/setup.sh
+  fi
+fi
+
+# ******************************
 #              SBT
 # ******************************
 if [ "${INSTALL_SBT}" = true ]; then 
   # Dependencies
-  sudo apt-get install default-jre
+  sudo apt-get install -y default-jre
 
   # Install
   mkdir -p sbt
@@ -89,7 +144,7 @@ fi
 # ******************************
 if [ "${INSTALL_GTKWAVE_PACK}" = true ]; then 
   # Install
-  sudo apt-get install gtkwave
+  sudo apt-get install -y gtkwave
 fi
 
 # ******************************
@@ -97,15 +152,15 @@ fi
 # ******************************
 # if [ "${INSTALL_GTKWAVE_MAN}" = true ]; then 
 #   INSTALL GTKWAVE: SOURCE BUILD
-#   sudo apt-get install libjudy-dev
-#   sudo apt-get install libbz2-dev
-#   sudo apt-get install liblzma-dev
-#   sudo apt-get install libgconf2-dev
-#   sudo apt-get install libgtk2.0-dev
-#   sudo apt-get install tcl-dev
-#   sudo apt-get install tk-dev
-#   sudo apt-get install gperf
-#   sudo apt-get install gtk2-engines-pixbuf
+#   sudo apt-get install -y libjudy-dev
+#   sudo apt-get install -y libbz2-dev
+#   sudo apt-get install -y liblzma-dev
+#   sudo apt-get install -y libgconf2-dev
+#   sudo apt-get install -y libgtk2.0-dev
+#   sudo apt-get install -y tcl-dev
+#   sudo apt-get install -y tk-dev
+#   sudo apt-get install -y gperf
+#   sudo apt-get install -y gtk2-engines-pixbuf
 #   
 #   wget https://gtkwave.sourceforge.net/gtkwave-${GTKWAVE_VERSION}.tar.gz
 #   tar -xvzf gtkwave-${GTKWAVE_VERSION}.tar.gz
@@ -118,16 +173,16 @@ fi
 # ******************************
 if [ "${INSTALL_VERILATOR}" = true ]; then 
   # Dependencies
-  sudo apt-get install git help2man perl python3 make
-  sudo apt-get install g++ 
-  sudo apt-get install libfl2 
-  sudo apt-get install libfl-dev
-  sudo apt-get install zlibc zlib1g zlib1g-dev
-  sudo apt-get install ccache
-  sudo apt-get install mold
-  sudo apt-get install libgoogle-perftools-dev numactl
-  sudo apt-get install perl-doc
-  sudo apt-get install git autoconf flex bison
+  sudo apt-get install -y git help2man perl python3 make
+  sudo apt-get install -y g++ 
+  sudo apt-get install -y libfl2 
+  sudo apt-get install -y libfl-dev
+  sudo apt-get install -y zlibc zlib1g zlib1g-dev
+  sudo apt-get install -y ccache
+  sudo apt-get install -y mold
+  sudo apt-get install -y libgoogle-perftools-dev numactl
+  sudo apt-get install -y perl-doc
+  sudo apt-get install -y git autoconf flex bison
 
   # Install
   git clone https://github.com/verilator/verilator
@@ -157,7 +212,7 @@ fi
 # ******************************
 if [ "${INSTALL_RISCV_TOOL}" = true ]; then 
   # Dependencies
-  sudo apt-get install autoconf automake autotools-dev curl python3 python3-pip libmpc-dev libmpfr-dev libgmp-dev gawk build-essential bison flex texinfo gperf libtool patchutils bc zlib1g-dev libexpat-dev ninja-build git cmake libglib2.0-dev libslirp-dev
+  sudo apt-get install -y autoconf automake autotools-dev curl python3 python3-pip libmpc-dev libmpfr-dev libgmp-dev gawk build-essential bison flex texinfo gperf libtool patchutils bc zlib1g-dev libexpat-dev ninja-build git cmake libglib2.0-dev libslirp-dev
 
   # Install
   git clone https://github.com/riscv-collab/riscv-gnu-toolchain.git
@@ -170,52 +225,6 @@ if [ "${INSTALL_RISCV_TOOL}" = true ]; then
     {
       echo "# RISC-V toolchain"
       echo "export PATH=\${PATH}:${TOOLS_PATH}/riscv-gnu-toolchain/build/bin"
-      echo ""
-    } >> ${SETUP_PATH}/setup.sh
-  fi
-
-  cd .. 
-fi
-
-# ******************************
-#    TOOLCHAIN MANAGER: RISCV
-# ******************************
-if [ "${INSTALL_TOOLMAN_RISCV}" = true ]; then 
-  if [ ! -d "toolchain-man/" ]; then
-    git clone git@gitlab.com:herd-ware/toolchain-man.git
-  fi
-
-  cd toolchain-man
-  make riscv
-
-  # Setup script
-  if (( $# > 1 )); then
-    {
-      echo "# RISC-V toolchain with manager"
-      echo "export PATH=\${PATH}:${TOOLS_PATH}/toolchain-man/build/custom/bin"
-      echo ""
-    } >> ${SETUP_PATH}/setup.sh
-  fi
-
-  cd .. 
-fi
-
-# ******************************
-#   TOOLCHAIN MANAGER: CUSTOM
-# ******************************
-if [ "${INSTALL_TOOLMAN_CUSTOM}" = true ]; then 
-  if [ ! -d "toolchain-man/" ]; then
-    git clone git@gitlab.com:herd-ware/toolchain-man.git
-  fi
-
-  cd toolchain-man
-  make custom
-
-  # Setup script
-  if (( $# > 1 )); then
-    {
-      echo "# Custom RISC-V toolchain with manager"
-      echo "export PATH=\${PATH}:${TOOLS_PATH}/toolchain-man/build/custom/bin"
       echo ""
     } >> ${SETUP_PATH}/setup.sh
   fi
