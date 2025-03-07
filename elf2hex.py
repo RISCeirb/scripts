@@ -3,28 +3,31 @@
  # Created Date: 2023-02-26 08:53:02 pm                                        #
  # Author: Mathieu Escouteloup                                                 #
  # -----                                                                       #
- # Last Modified: 2023-12-11 09:50:25 am                                       #
+ # Last Modified: 2025-02-04 04:23:05 pm                                       #
  # Modified By: Mathieu Escouteloup                                            #
  # Email: mathieu.escouteloup@ims-bordeaux.com                                 #
  # -----                                                                       #
  # License: See LICENSE.md                                                     #
- # Copyright (c) 2023 HerdWare                                                 #
+ # Copyright (c) 2024 - 2025 HerdWare                                          #
  # -----                                                                       #
  # Description:                                                                #
 ###
 
-
-import click
+import argparse
 from elftools.elf.elffile import ELFFile
 from elftools.elf.sections import NoteSection, SymbolTableSection, Section
 from elftools.elf.segments import Segment
 
-@click.command()
-@click.option('--input',                        help='Path to input file')
-@click.option('--output', default='f.hex',      help='Path to output file')
-@click.option('--offset', default="0x00000000", help='Start address')
-@click.option('--wide',   default=16,           help='Number of bytes per line')
-@click.option('--word',   default=1,            help='Number of bytes per word')
+
+parser = argparse.ArgumentParser(description="SecBench Power CW305")
+
+parser.add_argument("-i", "--INPUT", help="Input file")
+parser.add_argument("-o", "--OUTPUT", help="Output file", default="out.hex")
+parser.add_argument("-s", "--OFFSET", help="Offset address", default="0x00000000")
+parser.add_argument("-l", "--LINE", help="Line bytes", type=int, default=16)
+parser.add_argument("-w", "--WORD", help="Word bytes", type=int, default=1)
+
+ARGS = parser.parse_args()
 
 
 def read_elf_file(input, output, offset, wide, word):
@@ -99,5 +102,4 @@ def gen_string(byte_data, wide, word):
     return str_out
 
 if __name__ == '__main__':
-    read_elf_file()
-    
+    read_elf_file(ARGS.INPUT, ARGS.OUTPUT, ARGS.OFFSET, ARGS.LINE, ARGS.WORD)

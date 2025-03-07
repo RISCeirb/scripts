@@ -3,37 +3,35 @@
  # Created Date: 2024-11-13 09:29:59 am                                        #
  # Author: Mathieu Escouteloup                                                 #
  # -----                                                                       #
- # Last Modified: 2024-11-25 10:12:07 am                                       #
+ # Last Modified: 2025-02-04 04:14:40 pm                                       #
  # Modified By: Mathieu Escouteloup                                            #
  # Email: mathieu.escouteloup@ims-bordeaux.com                                 #
  # -----                                                                       #
  # License: See LICENSE.md                                                     #
- # Copyright (c) 2024 HerdWare                                                 #
+ # Copyright (c) 2025 HerdWare                                                 #
  # -----                                                                       #
  # Description:                                                                #
 ###
 
-
+import argparse
 import os
 import sys
 
 
-PRJ_DIR = os.getcwd()
-COMMAND="set-url"
-REMOTE_NAME="gitlab"
-REMOTE_LINK="git@gitlab.com:herd-ware"
+parser = argparse.ArgumentParser(description="SecBench Power CW305")
 
-if (len(sys.argv) > 1):
-  COMMAND=sys.argv[1]
-if (len(sys.argv) > 2):
-  REMOTE_NAME=sys.argv[2]
-if (len(sys.argv) > 3):
-  REMOTE_LINK=sys.argv[3]
+parser.add_argument("-c", "--CMD", help="Command", default="set-url")
+parser.add_argument("-r", "--REMOTE", help="Remote", default="gitlab")
+parser.add_argument("-u", "--URL", help="Remote URL", default="git@gitlab.com:herd-ware")
+
+ARGS = parser.parse_args()
+PRJ_DIR = os.getcwd()
 
 submodules = [
   #Path                   Git
   ["/",                   "root"                ],
   ["/hw/common",          "hw/common"           ],
+  ["/hw/core/betizu",     "hw/core-betizu"      ],
   ["/hw/core/aubrac",     "hw/core-aubrac"      ],
   ["/hw/core/salers",     "hw/core-salers"      ],
   ["/hw/mem/hay",         "hw/mem-hay"          ],
@@ -50,11 +48,19 @@ submodules = [
 ]
 
 for sub in submodules:
-  print("Move in: " + sub[0])
-  os.chdir(PRJ_DIR + sub[0])
-  if (COMMAND == "add"):
-    os.system("git remote " + COMMAND + " " + REMOTE_NAME + " " + REMOTE_LINK + "/" + sub[1] + ".git")
-  if (COMMAND == "set-url"):
-    os.system("git remote " + COMMAND + " " + REMOTE_NAME + " " + REMOTE_LINK + "/" + sub[1] + ".git")
-  if (COMMAND == "remove"):
-    os.system("git remote " + COMMAND + " " + REMOTE_NAME)
+  if (ARGS.CMD == "add"):
+    print("Move in: " + sub[0])
+    os.chdir(PRJ_DIR + sub[0])
+    os.system("git remote " + ARGS.CMD + " " + ARGS.REMOTE + " " + ARGS.URL + "/" + sub[1] + ".git")
+  if (ARGS.CMD == "set-url"):
+    print("Move in: " + sub[0])
+    os.chdir(PRJ_DIR + sub[0])
+    os.system("git remote " + ARGS.CMD + " " + ARGS.REMOTE + " " + ARGS.URL + "/" + sub[1] + ".git")
+  if (ARGS.CMD == "remove"):
+    print("Move in: " + sub[0])
+    os.chdir(PRJ_DIR + sub[0])
+    os.system("git remote " + ARGS.CMD + " " + ARGS.REMOTE)
+  if (ARGS.CMD == "create"):
+    os.system("mkdir -p " + PRJ_DIR + "/" + sub[1] + ".git")
+    os.chdir(PRJ_DIR + "/" + sub[1] + ".git")
+    os.system("git init --bare")
