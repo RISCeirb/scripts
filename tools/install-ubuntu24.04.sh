@@ -3,7 +3,8 @@
 # ******************************
 TOOLS_PATH=$1
 SETUP_PATH=$2
-START_PATH=`pwd`
+HERD_PATH=`pwd`
+HERD_SCRIPTS=${HERD_PATH}/scripts
 
 PYTHON_VERSION="3.12.3"
 SBT_VERSION="1.9.7"
@@ -11,15 +12,16 @@ FIRTOOL_VERSION="1.62.0"
 GTKWAVE_VERSION="3.3.117"
 VERILATOR_VERSION="5.028"
 RISCV_TOOLCHAIN=riscv64-unknown-elf
-HERD_SCRIPTS=~/herd-ware/root/main/scripts
 
-INSTALL_PYENV=true
+INSTALL_PYENV=false
 INSTALL_SBT=true
-INSTALL_FIRTOOL=true
+INSTALL_FIRTOOL=false
 INSTALL_GTKWAVE_PACK=true
 INSTALL_GTKWAVE_MAN=false
 INSTALL_VERILATOR=true
 INSTALL_RISCV_TOOL=false
+INSTALL_TOOLMAN_RISCV=false
+INSTALL_TOOLMAN_CUSTOM=true
 
 # ******************************
 #             START
@@ -30,7 +32,7 @@ cd ${TOOLS_PATH}
 # Setup script
 if (( $# > 1 )); then
   {
-    echo "# Generated setup script."
+    echo "# Generated setup script: start."
     echo "# Must be sourced each time a terminal is opened."
     echo ""
   } > ${SETUP_PATH}/setup.sh
@@ -39,25 +41,6 @@ fi
 # ******************************
 #             PYENV
 # ******************************
-
-
-pyenv install 3.12.3
-pyenv virtualenv 3.12.3 herd
-pyenv activate herd
-pip install -r scripts/pyenv/herd.txt
-
-# Setup script
-{
-  echo '# PYTHON 3.12.3'
-  echo 'export PATH=~/.pyenv/bin:\${PATH}'
-  echo 'export PATH=~/.pyenv/shims:\${PATH}'
-  echo 'eval "$(pyenv init -)"'
-  echo 'eval \"$(pyenv virtualenv-init -)\"'
-  echo 'pyenv activate herd'
-} >> setup.sh
-
-
-
 if [ "${INSTALL_PYENV}" = true ]; then 
   # Dependencies
   sudo apt-get install -y git build-essential libssl-dev zlib1g-dev
@@ -76,17 +59,18 @@ if [ "${INSTALL_PYENV}" = true ]; then
   pyenv install ${PYTHON_VERSION}
   pyenv virtualenv ${PYTHON_VERSION} herd
   pyenv activate herd
-  pip install -r scripts/pyenv/herd.txt
+  pip install -r ${HERD_SCRIPTS}/pyenv/herd.txt
 
   # Setup script
   if (( $# > 1 )); then
     {
-      echo '# PYTHON ${PYTHON_VERSION}'
-      echo 'export PATH=~/.pyenv/bin:\${PATH}'
-      echo 'export PATH=~/.pyenv/shims:\${PATH}'
+      echo "# Python ${PYTHON_VERSION}"
+      echo "export PATH=\${PATH}:~/.pyenv/bin"
+      echo "export PATH=\${PATH}:~/.pyenv/shims"
       echo 'eval "$(pyenv init -)"'
       echo 'eval "$(pyenv virtualenv-init -)"'
-      echo 'pyenv activate herd'
+      echo "pyenv activate herd"
+      echo ""
     } >> ${SETUP_PATH}/setup.sh
   fi
 fi
@@ -111,7 +95,7 @@ if [ "${INSTALL_SBT}" = true ]; then
   # Setup script
   if (( $# > 1 )); then
     {
-      echo "# SBT ${SBT_VERSION}"
+      echo "# sbt ${SBT_VERSION}"
       echo "export PATH=\${PATH}:${TOOLS_PATH}/sbt/${SBT_VERSION}/bin"
       echo ""
     } >> ${SETUP_PATH}/setup.sh
@@ -233,17 +217,73 @@ if [ "${INSTALL_RISCV_TOOL}" = true ]; then
 fi
 
 # ******************************
+#    TOOLCHAIN MANAGER: RISCV
+# ******************************
+if [ "${INSTALL_TOOLMAN_RISCV}" = true ]; then 
+  # Dependencies
+  sudo apt-get install -y autoconf automake autotools-dev curl python3 python3-pip libmpc-dev libmpfr-dev libgmp-dev gawk build-essential bison flex texinfo gperf libtool patchutils bc zlib1g-dev libexpat-dev ninja-build git cmake libglib2.0-dev libslirp-dev
+
+  # Download (if needed)
+  if [ ! -d "toolchain-man/" ]; then
+    git clone git@gitlab.com:herd-ware/toolchain-man.git
+  fi
+
+  # Install
+  cd toolchain-man
+  make riscv
+
+  # Setup script
+  if (( $# > 1 )); then
+    {
+      echo "# RISC-V toolchain with manager"
+      echo "export PATH=\${PATH}:${TOOLS_PATH}/toolchain-man/build/custom/bin"
+      echo ""
+    } >> ${SETUP_PATH}/setup.sh
+  fi
+
+  cd .. 
+fi
+
+# ******************************
+#   TOOLCHAIN MANAGER: CUSTOM
+# ******************************
+if [ "${INSTALL_TOOLMAN_CUSTOM}" = true ]; then 
+  # Dependencies
+  sudo apt-get install -y autoconf automake autotools-dev curl python3 python3-pip libmpc-dev libmpfr-dev libgmp-dev gawk build-essential bison flex texinfo gperf libtool patchutils bc zlib1g-dev libexpat-dev ninja-build git cmake libglib2.0-dev libslirp-dev
+
+  # Download (if needed)
+  if [ ! -d "toolchain-man/" ]; then
+    git clone git@gitlab.com:herd-ware/toolchain-man.git
+  fi
+
+  # Install
+  cd toolchain-man
+  make custom
+
+  # Setup script
+  if (( $# > 1 )); then
+    {
+      echo "# Custom RISC-V toolchain with manager"
+      echo "export PATH=\${PATH}:${TOOLS_PATH}/toolchain-man/build/custom/bin"
+      echo ""
+    } >> ${SETUP_PATH}/setup.sh
+  fi
+
+  cd .. 
+fi
+
+# ******************************
 #              END
 # ******************************
-cd ${START_PATH} 
+cd ${HERD_PATH} 
 
 # Setup script
 if (( $# > 1 )); then
   {
-    echo "# Useful variables"
-    echo "export RISCV_TOOLCHAIN=${RISCV_TOOLCHAIN}"
+    echo "# HerdWare variables"
+    echo "export HERD_TOOLCHAIN=${RISCV_TOOLCHAIN}"
     echo "export HERD_SCRIPTS=${HERD_SCRIPTS}"
     echo ""
+    echo "# Generated setup script: end."
   } >> ${SETUP_PATH}/setup.sh
 fi
-
