@@ -1,33 +1,21 @@
-PRJ_PATH=`pwd`
-TOOLS_PATH=${PRJ_PATH}/tools
+TOOLS_PATH=/opt
 
-# SBT
-export SBT_PATH=${TOOLS_PATH}/sbt/bin
+# Update PATH
+export PATH=${PATH}:${TOOLS_PATH}/sbt/1.9.7/bin
+export PATH=${PATH}:${TOOLS_PATH}/verilator/bin
+export PATH=${PATH}:${TOOLS_PATH}/riscv-gnu-toolchain/build/bin
+export PATH=${PATH}:${TOOLS_PATH}/xilinx/Vivado/2024.1/bin
 
-# Firtool
-export FIRTOOL_PATH=${TOOLS_PATH}/firtool/bin
-
-# GtkWave
-export GTKWAVE_PATH=${TOOLS_PATH}/gtkwave/bin
-
-# Verilator
-export VERILATOR_PATH=${TOOLS_PATH}/verilator/bin
-export VERILATOR_ROOT=${VERILATOR_PATH}
-
-# RISC-V Toolchain
-# export RISCV_TOOLCHAIN_PATH=${TOOLS_PATH}/riscv-gnu-toolchain/build/bin
-
-# HerdWare Toolchain
-export HERD_TOOLCHAIN_PATH=${TOOLS_PATH}/toolchain-man/build/custom/bin
+# Verialtor root
+export VERILATOR_ROOT=${TOOLS_PATH}/verilator
 
 # HerdWare variables
-export HERD_SCRIPTS=${PRJ_PATH}/scripts
-export TOOLCHAIN_MAIN=riscv64-unknown-elf
+export HERD_TOOLCHAIN=riscv64-unknown-elf
+export HERD_SCRIPTS=/home/user/herd-ware/scripts
 
-# Add to PATH
-export PATH=${PATH}:${SBT_PATH}
-export PATH=${PATH}:${FIRTOOL_PATH}
-export PATH=${PATH}:${GTKWAVE_PATH}
-export PATH=${PATH}:${VERILATOR_PATH}
-export PATH=${PATH}:${RISCV_TOOLCHAIN_PATH}
-export PATH=${PATH}:${HERD_TOOLCHAIN_PATH}
+# Python environment
+export PATH=~/.pyenv/bin:\${PATH}
+export PATH=~/.pyenv/shims:\${PATH}
+eval "$(pyenv init -)"
+eval "$(pyenv virtualenv-init -)"
+pyenv activate herd
