@@ -3,7 +3,7 @@
  # Created Date: 2024-11-13 09:29:59 am                                        #
  # Author: Mathieu Escouteloup                                                 #
  # -----                                                                       #
- # Last Modified: 2025-02-04 04:14:40 pm                                       #
+ # Last Modified: 2025-03-06 01:14:40 pm                                       #
  # Modified By: Mathieu Escouteloup                                            #
  # Email: mathieu.escouteloup@ims-bordeaux.com                                 #
  # -----                                                                       #
@@ -18,7 +18,7 @@ import os
 import sys
 
 
-parser = argparse.ArgumentParser(description="SecBench Power CW305")
+parser = argparse.ArgumentParser(description="HerdWare remote manager")
 
 parser.add_argument("-c", "--CMD", help="Command", default="set-url")
 parser.add_argument("-r", "--REMOTE", help="Remote", default="gitlab")
