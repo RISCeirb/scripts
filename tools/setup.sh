@@ -1,4 +1,5 @@
 TOOLS_PATH=/opt
+SETUP_PATH=`pwd`
 
 # Update PATH
 export PATH=${PATH}:${TOOLS_PATH}/sbt/1.9.7/bin
@@ -11,11 +12,11 @@ export VERILATOR_ROOT=${TOOLS_PATH}/verilator
 
 # HerdWare variables
 export HERD_TOOLCHAIN=riscv64-unknown-elf
-export HERD_SCRIPTS=/home/user/herd-ware/scripts
+export HERD_SCRIPTS=${SETUP_PATH}/scripts
 
 # Python environment
-export PATH=~/.pyenv/bin:\${PATH}
-export PATH=~/.pyenv/shims:\${PATH}
+export PATH=${PATH}:~/.pyenv/bin
+export PATH=${PATH}:~/.pyenv/shims
 eval "$(pyenv init -)"
 eval "$(pyenv virtualenv-init -)"
 pyenv activate herd
