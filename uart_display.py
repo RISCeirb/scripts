@@ -3,49 +3,52 @@
  # Created Date: 2023-02-26 08:53:02 pm                                        #
  # Author: Mathieu Escouteloup                                                 #
  # -----                                                                       #
- # Last Modified: 2024-06-20 05:07:48 pm                                       #
+ # Last Modified: 2025-02-15 07:40:22 am                                       #
  # Modified By: Mathieu Escouteloup                                            #
  # Email: mathieu.escouteloup@ims-bordeaux.com                                 #
  # -----                                                                       #
  # License: See LICENSE.md                                                     #
- # Copyright (c) 2024 HerdWare                                                 #
+ # Copyright (c) 2024 - 2025 HerdWare                                          #
  # -----                                                                       #
  # Description:                                                                #
 ###
 
-
+import argparse
 import serial 
 import random
 import time
 import sys
 
-SERIAL_PORT = "/dev/ttyUSB0"
-if (len(sys.argv) > 1):
-  SERIAL_PORT = sys.argv[1]
 
-ser_port = serial.Serial()
+parser = argparse.ArgumentParser(description="SecBench Power CW305")
 
-ser_port.baudrate = 230400
-ser_port.port = SERIAL_PORT
-ser_port.timeout = 1
-ser_port.bytesize = serial.EIGHTBITS
-ser_port.stopbits = serial.STOPBITS_ONE
-ser_port.parity = serial.PARITY_EVEN
+parser.add_argument("-p", "--PORT", help="Serial port", default="/dev/ttyUSB0")
+parser.add_argument("-b", "--BAUD", help="Baud rate", type=int, default=230400)
 
-ser_port.open()
+ARGS = parser.parse_args()
+
+ser = serial.Serial()
+ser.baudrate = ARGS.BAUD
+ser.port = ARGS.PORT
+ser.timeout = 1
+ser.bytesize = serial.EIGHTBITS
+ser.stopbits = serial.STOPBITS_ONE
+ser.parity = serial.PARITY_EVEN
+
+ser.open()
 
 s_display = ""
-if (ser_port.is_open):
-  while (ser_port.in_waiting != 0):
-    ser_port.reset_input_buffer()
+if (ser.is_open):
+  while (ser.in_waiting != 0):
+    ser.reset_input_buffer()
 
   print ("START COMMUNICATION VIA UART:")
 
   v_str = ""
 
   while True:
-    if (ser_port.in_waiting != 0):
-      v_read = ser_port.read(1)
+    if (ser.in_waiting != 0):
+      v_read = ser.read(1)
 #      print(v_read)
       v_byte = bytes.decode(v_read, 'utf-8')
       v_str = v_str + v_byte
@@ -53,4 +56,4 @@ if (ser_port.is_open):
         print(v_str, end='')
         v_str = ""
 
-  ser_port.close()
+  ser.close()
